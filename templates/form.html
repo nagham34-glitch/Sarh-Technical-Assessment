@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ direction }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ t.page_title }}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <main class="page-container">
+
+        <!-- Header -->
+        <header class="top-header">
+
+            <a href="{{ url_for('home') }}" class="brand">
+                SARH
+            </a>
+
+            <div class="header-actions">
+
+                <span class="header-label">
+                    {{ t.portal }}
+                </span>
+
+                <!-- Language Switcher -->
+                <nav class="language-switcher" aria-label="Language">
+
+                    <a href="{{ url_for('home', lang='en') }}"
+                       lang="en"
+                       class="language-option {% if lang == 'en' %}active{% endif %}">
+                        EN
+                    </a>
+
+                    <a href="{{ url_for('home', lang='ar') }}"
+                       lang="ar"
+                       class="language-option {% if lang == 'ar' %}active{% endif %}">
+                        عربي
+                    </a>
+
+                </nav>
+
+            </div>
+
+        </header>
+
+        <!-- Form Section -->
+        <section class="form-section">
+
+            <div class="intro">
+
+                <span class="eyebrow">
+                    {{ t.eyebrow }}
+                </span>
+
+                <h1>{{ t.heading }}</h1>
+
+                <p>{{ t.intro }}</p>
+
+            </div>
+
+            <!-- Success Message -->
+            {% if submitted %}
+
+                <div class="success-message" role="status">
+
+                    <strong>{{ t.success_title }}</strong>
+
+                    <p>{{ t.success_message }}</p>
+
+                </div>
+
+            {% endif %}
+
+            <!-- Request Form -->
+            <form method="POST"
+                  action="{{ url_for('home') }}"
+                  novalidate>
+
+                <!-- Full Name -->
+                <div class="form-group">
+
+                    <label for="name">{{ t.name }}</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        dir="auto"
+                        autocomplete="name"
+                        placeholder="{{ t.name_placeholder }}"
+                        value="{{ form_data.name }}"
+                        required
+                        aria-invalid="{{ 'true' if errors.name else 'false' }}"
+                        {% if errors.name %}
+                            aria-describedby="name-error"
+                        {% endif %}
+                    >
+
+                    {% if errors.name %}
+
+                        <p class="error-message" id="name-error">
+                            {{ errors.name }}
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+                <!-- Email Address -->
+                <div class="form-group">
+
+                    <label for="email">{{ t.email }}</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        dir="ltr"
+                        autocomplete="email"
+                        placeholder="{{ t.email_placeholder }}"
+                        value="{{ form_data.email }}"
+                        required
+                        aria-invalid="{{ 'true' if errors.email else 'false' }}"
+                        {% if errors.email %}
+                            aria-describedby="email-error"
+                        {% endif %}
+                    >
+
+                    {% if errors.email %}
+
+                        <p class="error-message" id="email-error">
+                            {{ errors.email }}
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+                <!-- Request Type -->
+                <div class="form-group">
+
+                    <label for="request_type">
+                        {{ t.request_type }}
+                    </label>
+
+                    <select
+                        id="request_type"
+                        name="request_type"
+                        required
+                        aria-invalid="{{ 'true' if errors.request_type else 'false' }}"
+                        {% if errors.request_type %}
+                            aria-describedby="type-error"
+                        {% endif %}
+                    >
+
+                        <option value="">
+                            {{ t.choose_type }}
+                        </option>
+
+                        {% for type in request_types %}
+
+                            <option
+                                value="{{ type }}"
+                                {% if form_data.request_type == type %}
+                                    selected
+                                {% endif %}
+                            >
+                                {{ request_type_names[type] }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                    {% if errors.request_type %}
+
+                        <p class="error-message" id="type-error">
+                            {{ errors.request_type }}
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+                <!-- Message -->
+                <div class="form-group">
+
+                    <label for="message">
+                        {{ t.message }}
+                    </label>
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="6"
+                        dir="auto"
+                        placeholder="{{ t.message_placeholder }}"
+                        required
+                        aria-invalid="{{ 'true' if errors.message else 'false' }}"
+                        aria-describedby="message-hint{% if errors.message %} message-error{% endif %}"
+                    >{{ form_data.message }}</textarea>
+
+                    {% if errors.message %}
+
+                        <p class="error-message" id="message-error">
+                            {{ errors.message }}
+                        </p>
+
+                    {% endif %}
+
+                    <small class="field-hint" id="message-hint">
+                        {{ t.max_message }}
+                        {{ max_message_length }}
+                        {{ t.characters }}
+                    </small>
+
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="submit-button">
+
+                    {{ t.submit }}
+
+                    <span aria-hidden="true">
+                        {{ '←' if lang == 'ar' else '→' }}
+                    </span>
+
+                </button>
+
+            </form>
+
+            <!-- Admin Link -->
+            <div class="admin-link">
+
+                <a href="{{ url_for('admin') }}">
+
+                    {{ t.admin_link }}
+
+                    {{ '←' if lang == 'ar' else '→' }}
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="page-footer">
+
+            <p>
+                © 2026 SARH. {{ t.footer }}
+            </p>
+
+        </footer>
+
+    </main>
+
+</body>
+</html>

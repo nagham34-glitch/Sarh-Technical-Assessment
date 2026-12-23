@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ direction }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SARH | {{ t.dashboard }}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <a href="{{ url_for('home') }}" class="sidebar-brand">
+            SARH
+        </a>
+
+        <div class="sidebar-divider"></div>
+
+        <p class="sidebar-label">
+            {{ 'مساحة العمل' if lang == 'ar' else 'WORKSPACE' }}
+        </p>
+
+        <nav class="sidebar-nav">
+
+            <a href="#overview" class="sidebar-link active">
+
+                <span class="nav-icon" aria-hidden="true">▦</span>
+
+                {{ 'لوحة الإدارة' if lang == 'ar' else 'Dashboard' }}
+
+            </a>
+
+            <a href="#requests" class="sidebar-link">
+
+                <span class="nav-icon" aria-hidden="true">▤</span>
+
+                {{ 'الطلبات' if lang == 'ar' else 'Requests' }}
+
+            </a>
+
+            <a href="{{ url_for('home') }}" class="sidebar-link">
+
+                <span class="nav-icon" aria-hidden="true">＋</span>
+
+                {{ t.new_request }}
+
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <span class="sidebar-status"></span>
+
+            SARH Software Technology
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main Dashboard -->
+    <main class="dashboard-main">
+
+        <!-- Top Bar -->
+        <header class="dashboard-topbar">
+
+            <div>
+
+                <span class="topbar-label">
+                    {{ t.portal }}
+                </span>
+
+                <p>
+                    {{ 'مساحة الإدارة' if lang == 'ar' else 'Management Workspace' }}
+                </p>
+
+            </div>
+
+            <div class="header-actions">
+
+                <!-- Language Switcher -->
+                <nav class="language-switcher" aria-label="Language">
+
+                    <a href="{{ url_for('admin', lang='en') }}"
+                       lang="en"
+                       class="language-option {% if lang == 'en' %}active{% endif %}">
+                        EN
+                    </a>
+
+                    <a href="{{ url_for('admin', lang='ar') }}"
+                       lang="ar"
+                       class="language-option {% if lang == 'ar' %}active{% endif %}">
+                        عربي
+                    </a>
+
+                </nav>
+
+                <span class="admin-badge">
+                    {{ 'الإدارة' if lang == 'ar' else 'ADMIN' }}
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+
+            <!-- Overview -->
+            <section class="admin-intro" id="overview">
+
+                <span class="eyebrow">
+                    {{ t.management_center }}
+                </span>
+
+                <h1>{{ t.dashboard }}</h1>
+
+                <p>
+                    {% if lang == 'ar' %}
+                        تابع جميع الطلبات الواردة إلى صرح وأدرها من مكان واحد.
+                    {% else %}
+                        Monitor and manage all incoming requests
+                        received by SARH.
+                    {% endif %}
+                </p>
+
+            </section>
+
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+
+                <!-- Total Requests -->
+                <div class="stat-card">
+
+                    <div class="stat-icon" aria-hidden="true">↗</div>
+
+                    <div class="stat-content">
+
+                        <span class="stat-label">
+                            {{ t.total_requests }}
+                        </span>
+
+                        <h2>{{ requests|length }}</h2>
+
+                        <p>
+                            {{ 'جميع الطلبات المستلمة' if lang == 'ar' else 'Total received submissions' }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Latest Submission -->
+                <div class="stat-card">
+
+                    <div class="stat-icon" aria-hidden="true">✦</div>
+
+                    <div class="stat-content">
+
+                        <span class="stat-label">
+                            {{ t.latest_submission }}
+                        </span>
+
+                        <h2 class="latest-date" dir="ltr">
+
+                            {% if requests %}
+                                {{ requests[0].created_at }}
+                            {% else %}
+                                —
+                            {% endif %}
+
+                        </h2>
+
+                        <p>
+                            {{ 'آخر طلب تم استلامه' if lang == 'ar' else 'Most recently received request' }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Requests Section -->
+            <section class="requests-section" id="requests">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            {{ t.inbox }}
+                        </span>
+
+                        <h2>{{ t.submitted_requests }}</h2>
+
+                        <p>
+                            {% if lang == 'ar' %}
+                                استعرض الطلبات الواردة عبر بوابة صرح.
+                            {% else %}
+                                Review incoming requests submitted
+                                through SARH.
+                            {% endif %}
+                        </p>
+
+                    </div>
+
+                    <a href="{{ url_for('home') }}"
+                       class="new-request-button">
+
+                        + {{ t.new_request }}
+
+                    </a>
+
+                </div>
+
+
+                {% if requests %}
+
+                <div class="table-wrapper">
+
+                    <table class="requests-table"
+                           aria-label="{{ t.submitted_requests }}">
+
+                        <thead>
+
+                            <tr>
+
+                                <th scope="col">
+                                    {{ t.name }}
+                                </th>
+
+                                <th scope="col">
+                                    {{ t.email }}
+                                </th>
+
+                                <th scope="col">
+                                    {{ t.request_type }}
+                                </th>
+
+                                <th scope="col">
+                                    {{ 'تاريخ الاستلام' if lang == 'ar' else 'Received At' }}
+                                </th>
+
+                                <th scope="col">
+                                    {{ 'الرسالة' if lang == 'ar' else 'Message' }}
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for item in requests %}
+
+                            <tr>
+
+                                <td class="request-name" dir="auto">
+                                    {{ item.name }}
+                                </td>
+
+                                <td class="request-email" dir="ltr">
+                                    {{ item.email }}
+                                </td>
+
+                                <td>
+
+                                    <span class="request-badge">
+
+                                        {{ request_type_names.get(item.request_type, item.request_type) }}
+
+                                    </span>
+
+                                </td>
+
+                                <td class="request-date" dir="ltr">
+                                    {{ item.created_at }}
+                                </td>
+
+                                <td class="request-message">
+
+                                    <div class="message-content" dir="auto">
+                                        {{ item.message }}
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                {% else %}
+
+                <!-- Empty State -->
+                <div class="empty-state">
+
+                    <div class="empty-icon" aria-hidden="true">✧</div>
+
+                    <h3>{{ t.no_requests }}</h3>
+
+                    <p>{{ t.empty_message }}</p>
+
+                    <a href="{{ url_for('home') }}"
+                       class="new-request-button">
+
+                        + {{ t.new_request }}
+
+                    </a>
+
+                </div>
+
+                {% endif %}
+
+            </section>
+
+        </div>
+
+
+        <!-- Footer -->
+        <footer class="page-footer">
+
+            SARH Software Technology
+
+            <span>·</span>
+
+            {{ 'بوابة إدارة الطلبات' if lang == 'ar' else 'Request Management Portal' }}
+
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
