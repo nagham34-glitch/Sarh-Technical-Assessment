@@ -103,7 +103,6 @@ The application uses SQLite.
 The database table is initialized automatically when the application starts.
 
 ## Project Structure
-
 ```text
 Sarh-Technical-Assessment/
 │
@@ -121,5 +120,6 @@ Sarh-Technical-Assessment/
 ├── app.py
 ├── database.py
 ├── requirements.txt
-└── README.md
+├── README.md
+└── .gitignore
 ```
