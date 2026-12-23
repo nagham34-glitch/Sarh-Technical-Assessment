@@ -31,7 +31,7 @@ A bilingual request management web application built with Python, Flask, and SQL
 1. Clone the repository:
 
    ```bash
-   git clone [GitHub Repository URL]
+   git clone https://github.com/nagham34-glitch/Sarh-Technical-Assessment.git
    ```
 
 2. Navigate to the project directory:
