@@ -1,4 +1,5 @@
-# SARH – Request Management Portal
+
+# SARH - Request Management Portal
 
 A bilingual request management web application built with Python, Flask, and SQLite.
 
@@ -7,19 +8,29 @@ A bilingual request management web application built with Python, Flask, and SQL
 - Submit requests through a web form.
 - Store submissions in an SQLite database.
 - View submitted requests in an admin dashboard.
-- Support Arabic and English interfaces.
+- Support Arabic and English interfaces with RTL and LTR layouts.
 - Responsive user interface.
 - Validate user input before saving requests.
 - Display requests from newest to oldest.
+- Provide sample data for testing.
 
 ## Technologies Used
 
 - Python
-- Flask 3.1.3
+- Flask
 - SQLite
 - HTML
 - CSS
 - unittest
+
+## Design Decisions
+
+- **Python:** Used for its simplicity and suitability for backend development.
+- **Flask:** Selected because it is lightweight and provides the functionality required without unnecessary complexity.
+- **SQLite:** Selected because the application is small and does not require a separate database server.
+- **unittest:** Used for automated validation tests without requiring an additional testing framework.
+
+A larger framework such as Django or an external database server would introduce additional complexity that is not necessary for this project's scope.
 
 ## Requirements
 
@@ -68,13 +79,23 @@ Start the Flask application:
 python app.py
 ```
 
-Open the application in your browser:
+Open the application:
 
 http://127.0.0.1:5000
 
 Admin dashboard:
 
 http://127.0.0.1:5000/admin
+
+## Sample Data
+
+To populate an empty database with sample requests, run:
+
+```bash
+python seed.py
+```
+
+The script adds three sample requests only if the database is empty. It does not duplicate sample data when requests already exist.
 
 ## Run Tests
 
@@ -100,26 +121,45 @@ Invalid submissions are rejected and are not saved to the database.
 
 The application uses SQLite.
 
-The database table is initialized automatically when the application starts.
+The database table is initialized automatically when the application starts. The database file is created locally and is excluded from version control.
+
+## Limitations and Future Improvements
+
+- The admin dashboard does not currently include authentication.
+- The application is intended as a small assessment project, not a production deployment.
+- Future improvements could include admin authentication, pagination, and more advanced request management.
 
 ## Project Structure
+
 ```text
 Sarh-Technical-Assessment/
-│
-├── static/
-│   ├── fonts/
-│   └── style.css
-│
-├── templates/
-│   ├── admin.html
-│   └── form.html
-│
-├── tests/
-│   └── test_validation.py
-│
-├── app.py
-├── database.py
-├── requirements.txt
-├── README.md
-└── .gitignore
+|
+|-- static/
+|   |-- fonts/
+|   |-- style.css
+|
+|-- templates/
+|   |-- admin.html
+|   |-- form.html
+|
+|-- tests/
+|   |-- test_validation.py
+|
+|-- app.py
+|-- database.py
+|-- seed.py
+|-- requirements.txt
+|-- README.md
+|-- .gitignore
 ```
+
+## Work Reflection
+
+- The project was completed over several work sessions.
+- I implemented the request form and database integration.
+- I worked on supporting both Arabic and English interfaces.
+- I focused on input validation and preventing invalid submissions.
+- I tested the application using automated unit tests.
+- I also verified the installation and execution process using a clean Git clone.
+- One challenge was ensuring the application worked correctly in a fresh environment.
+- This project helped me improve my understanding of Flask, SQLite, and application testing.
