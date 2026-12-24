@@ -15,12 +15,8 @@ from database import init_db, add_request, get_requests
 
 app = Flask(__name__)
 
-# Temporary development key
-app.secret_key = os.environ.get(
-    "SECRET_KEY",
-    "sarh-local-development-key"
-)
-
+# Session security
+app.secret_key = os.environ.get("SECRET_KEY") or os.urandom(32)
 
 # =========================================
 # CONSTANTS
