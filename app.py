@@ -1,5 +1,5 @@
 import os
-import re
+from email_validator import validate_email, EmailNotValidError
 
 from flask import (
     Flask,
@@ -229,17 +229,17 @@ def home():
         elif len(form_data["name"]) > 100:
             errors["name"] = translations["name_length"]
 
-
         # Validate email
 
         email = form_data["email"]
 
         if not email:
             errors["email"] = translations["email_required"]
-
-        elif not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
-            errors["email"] = translations["email_error"]
-
+        else:
+            try:
+                validate_email(email, check_deliverability=False)
+            except EmailNotValidError:
+                errors["email"] = translations["email_error"]
 
         # Validate request type
 

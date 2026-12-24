@@ -115,6 +115,7 @@ The application validates:
 - Allowed request types.
 - Message length (maximum 2000 characters).
 
+Email syntax is validated using email-validator without requiring DNS checks.
 Invalid submissions are rejected and are not saved to the database.
 
 ## Database
@@ -155,14 +156,14 @@ Sarh-Technical-Assessment/
 
 ## Work Reflection
 
-- The project was completed over several work sessions.
-- I implemented the request form and database integration.
-- I worked on supporting both Arabic and English interfaces.
-- I focused on input validation and preventing invalid submissions.
-- I tested the application using automated unit tests.
-- I also verified the installation and execution process using a clean Git clone.
-- One challenge was ensuring the application worked correctly in a fresh environment.
-- This project helped me improve my understanding of Flask, SQLite, and application testing.
+- I worked on the assessment over several sessions.
+- I did not record the exact total number of hours.
+- I focused on request submission, database storage, and input validation.
+- One challenge was configuring the development environment.
+- I tested the dashboard with 30 sample requests.
+- I improved email validation after additional testing.
+- The project was tested successfully from a clean clone.
+
 ## Deliberately Omitted
 
 - **Admin authentication:** Login functionality was intentionally excluded because the assessment specifies that no login is required. The application is a local demo, not a production system.

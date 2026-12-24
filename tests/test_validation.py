@@ -37,16 +37,26 @@ class ValidationTests(unittest.TestCase):
 
             self.assertEqual(response.status_code, 200)
             mock_add.assert_not_called()
-
     def test_invalid_email_is_rejected(self):
-        data = self.valid_data.copy()
-        data["email"] = "invalid-email"
+        invalid_emails = [
+            "",
+            "invalid-email",
+            "a..b@example.com",
+            "a@-example.com",
+            "a@example..com"
+        ]
 
-        with patch("app.add_request") as mock_add:
-            response = self.client.post("/", data=data)
+        for email in invalid_emails:
+            with self.subTest(email=email):
+                data = self.valid_data.copy()
+                data["email"] = email
 
-            self.assertEqual(response.status_code, 200)
-            mock_add.assert_not_called()
+                with patch("app.add_request") as mock_add:
+                    response = self.client.post("/", data=data)
+
+                    self.assertEqual(response.status_code, 200)
+                    self.assertIn(b'id="email-error"', response.data)
+                    mock_add.assert_not_called()
 
     def test_invalid_request_type_is_rejected(self):
         data = self.valid_data.copy()
