@@ -163,3 +163,7 @@ Sarh-Technical-Assessment/
 - I also verified the installation and execution process using a clean Git clone.
 - One challenge was ensuring the application worked correctly in a fresh environment.
 - This project helped me improve my understanding of Flask, SQLite, and application testing.
+## Deliberately Omitted
+
+- **Admin authentication:** Login functionality was intentionally excluded because the assessment specifies that no login is required. The application is a local demo, not a production system.
+- **Request filtering:** A filter by request type was not added to keep the application focused on the core requirements. Validation unit tests were prioritized as the optional extra.
