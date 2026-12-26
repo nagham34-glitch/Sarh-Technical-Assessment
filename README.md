@@ -118,6 +118,16 @@ The application validates:
 Email syntax is validated using email-validator without requiring DNS checks.
 Invalid submissions are rejected and are not saved to the database.
 
+## Security
+
+- CSRF protection is enabled using Flask-WTF.
+- Form submissions require a valid session-based CSRF token.
+- Missing, invalid, or mismatched tokens are rejected with HTTP 400.
+- Debug mode is disabled by default.
+- Automated tests cover both input validation and CSRF protection.
+
+The application remains a local demo and is not intended for production deployment.
+
 ## Database
 
 The application uses SQLite.

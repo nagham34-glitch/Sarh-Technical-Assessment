@@ -1,5 +1,6 @@
 import os
 from email_validator import validate_email, EmailNotValidError
+from flask_wtf.csrf import CSRFProtect
 
 from flask import (
     Flask,
@@ -17,6 +18,7 @@ app = Flask(__name__)
 
 # Session security
 app.secret_key = os.environ.get("SECRET_KEY") or os.urandom(32)
+csrf = CSRFProtect(app)
 
 # =========================================
 # CONSTANTS
@@ -309,4 +311,4 @@ def admin():
 
 if __name__ == "__main__":
 
-    app.run(debug=True)
+    app.run(debug=False)

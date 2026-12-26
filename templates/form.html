@@ -82,6 +82,7 @@
             <form method="POST"
                   action="{{ url_for('home') }}"
                   novalidate>
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
                 <!-- Full Name -->
                 <div class="form-group">

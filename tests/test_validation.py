@@ -1,9 +1,7 @@
-
+import re
 import unittest
 from unittest.mock import patch
-
 from app import app
-
 
 class ValidationTests(unittest.TestCase):
 
@@ -17,6 +15,11 @@ class ValidationTests(unittest.TestCase):
             "request_type": "New project",
             "message": "I need help with a new project."
         }
+
+        response = self.client.get("/")
+        match = re.search(rb'name="csrf_token"\s+value="([^"]+)"', response.data)
+        self.assertIsNotNone(match)
+        self.valid_data["csrf_token"] = match.group(1).decode()
 
     def test_empty_name_is_rejected(self):
         data = self.valid_data.copy()
@@ -101,5 +104,36 @@ class ValidationTests(unittest.TestCase):
             )
 
 
+    def test_missing_csrf_token_is_rejected(self):
+        data = self.valid_data.copy()
+        data.pop("csrf_token")
+
+        with patch("app.add_request") as mock_add:
+            response = self.client.post("/", data=data)
+
+            self.assertEqual(response.status_code, 400)
+            mock_add.assert_not_called()
+
+    def test_invalid_csrf_token_is_rejected(self):
+        data = self.valid_data.copy()
+        data["csrf_token"] = "invalid-token"
+
+        with patch("app.add_request") as mock_add:
+            response = self.client.post("/", data=data)
+
+            self.assertEqual(response.status_code, 400)
+            mock_add.assert_not_called()
+
+    def test_csrf_token_from_another_session_is_rejected(self):
+        other_client = app.test_client()
+        other_client.get("/")
+
+        with patch("app.add_request") as mock_add:
+            response = other_client.post("/", data=self.valid_data)
+
+            self.assertEqual(response.status_code, 400)
+            mock_add.assert_not_called()
+
+            
 if __name__ == "__main__":
     unittest.main()
